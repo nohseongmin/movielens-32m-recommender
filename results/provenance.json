@@ -1,0 +1,41 @@
+{
+  "source": {
+    "name": "MovieLens 32M",
+    "archive_url": "https://files.grouplens.org/datasets/movielens/ml-32m.zip",
+    "checksum_url": "https://files.grouplens.org/datasets/movielens/ml-32m.zip.md5",
+    "readme_url": "https://files.grouplens.org/datasets/movielens/ml-32m-README.html",
+    "recent_start": "2020-01-01",
+    "http_timeout_seconds": 60,
+    "chunk_bytes": 1048576,
+    "csv_chunk_rows": 1000000,
+    "expected_rows": 32000204,
+    "file_md5": {
+      "links.csv": "8f033867bcb4e6be8792b21468b4fa6e",
+      "movies.csv": "0df90835c19151f9d819d0822e190797",
+      "ratings.csv": "cf12b74f9ad4b94a011f079e26d4270a",
+      "tags.csv": "963bf4fa4de6b8901868fddd3eb54567"
+    }
+  },
+  "verified_at_utc": "2026-12-02T11:42:09.926759+00:00",
+  "archive_md5": "d472be332d4daa821edc399621853b57",
+  "archive_sha256": "e4a68655d7386b8f95f2f2424b2ff975dfdd15ffd59e0d864a14dca43e99d6ee",
+  "archive_bytes": 238950008,
+  "files": {
+    "links.csv": {
+      "md5": "8f033867bcb4e6be8792b21468b4fa6e",
+      "bytes": 1950748
+    },
+    "movies.csv": {
+      "md5": "0df90835c19151f9d819d0822e190797",
+      "bytes": 4242926
+    },
+    "ratings.csv": {
+      "md5": "cf12b74f9ad4b94a011f079e26d4270a",
+      "bytes": 877076222
+    },
+    "tags.csv": {
+      "md5": "963bf4fa4de6b8901868fddd3eb54567",
+      "bytes": 72353890
+    }
+  }
+}

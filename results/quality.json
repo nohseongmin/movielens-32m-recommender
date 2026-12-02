@@ -1,0 +1,15 @@
+{
+  "recent_ratings": 4635230,
+  "recent_users": 29346,
+  "recent_movies": 70027,
+  "observation_users": 21231,
+  "catalog_movies": 54500,
+  "eligible_users": 18434,
+  "cohort_users": 3000,
+  "duplicate_recent_pairs": 0,
+  "missing_recent_required": 0,
+  "metadata_unmatched": 0,
+  "rating_min": 0.5,
+  "rating_max": 5.0,
+  "rating_step": 0.5
+}

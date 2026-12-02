@@ -1,0 +1,91 @@
+case,model,rank,title,genres,score,future_status
+Case 1,popular,1,Fight Club (1999),Action|Crime|Drama|Thriller,6623,unobserved
+Case 1,popular,2,"Godfather, The (1972)",Crime|Drama,4657,unobserved
+Case 1,popular,3,"Wolf of Wall Street, The (2013)",Comedy|Crime|Drama,4406,unobserved
+Case 1,popular,4,Spirited Away (Sen to Chihiro no kamikakushi) (2001),Adventure|Animation|Fantasy,4351,unobserved
+Case 1,popular,5,"Prestige, The (2006)",Drama|Mystery|Sci-Fi|Thriller,4126,unobserved
+Case 1,popular,6,Shutter Island (2010),Drama|Mystery|Thriller,3891,unobserved
+Case 1,popular,7,1917 (2019),Drama|War,3811,unobserved
+Case 1,popular,8,Avengers: Infinity War - Part II (2019),Action|Adventure|Sci-Fi,3792,confirmed_below4
+Case 1,popular,9,Avengers: Infinity War - Part I (2018),Action|Adventure|Sci-Fi,3512,confirmed_below4
+Case 1,popular,10,"Grand Budapest Hotel, The (2014)",Comedy|Drama,3428,unobserved
+Case 1,A,1,"Godfather, The (1972)",Crime|Drama,0.656147854243,unobserved
+Case 1,A,2,1917 (2019),Drama|War,0.655307493643,unobserved
+Case 1,A,3,"Pianist, The (2002)",Drama|War,0.655141787272,unobserved
+Case 1,A,4,Full Metal Jacket (1987),Drama|War,0.654164397778,unobserved
+Case 1,A,5,"Prestige, The (2006)",Drama|Mystery|Sci-Fi|Thriller,0.653164725456,unobserved
+Case 1,A,6,"Godfather: Part II, The (1974)",Crime|Drama,0.652890629811,unobserved
+Case 1,A,7,"Big Short, The (2015)",Drama,0.650136620389,unobserved
+Case 1,A,8,Shutter Island (2010),Drama|Mystery|Thriller,0.647438882532,unobserved
+Case 1,A,9,Grave of the Fireflies (Hotaru no haka) (1988),Animation|Drama|War,0.646921573325,unobserved
+Case 1,A,10,American History X (1998),Crime|Drama,0.645773884251,unobserved
+Case 1,B,1,"Big Short, The (2015)",Drama,0.706275398762,unobserved
+Case 1,B,2,Shutter Island (2010),Drama|Mystery|Thriller,0.704478616646,unobserved
+Case 1,B,3,"Prestige, The (2006)",Drama|Mystery|Sci-Fi|Thriller,0.702862455261,unobserved
+Case 1,B,4,"Social Network, The (2010)",Drama,0.69415121497,confirmed_positive
+Case 1,B,5,"Grand Budapest Hotel, The (2014)",Comedy|Drama,0.692211449831,unobserved
+Case 1,B,6,Nightcrawler (2014),Crime|Drama|Thriller,0.69155961464,confirmed_positive
+Case 1,B,7,Ford v. Ferrari (2019),Action|Drama,0.689794059926,unobserved
+Case 1,B,8,1917 (2019),Drama|War,0.686499326958,unobserved
+Case 1,B,9,"King's Speech, The (2010)",Drama,0.68578616039,unobserved
+Case 1,B,10,"Wolf of Wall Street, The (2013)",Comedy|Crime|Drama,0.683891257606,unobserved
+Case 3,popular,1,"Lord of the Rings: The Return of the King, The (2003)",Action|Adventure|Drama|Fantasy,5746,unobserved
+Case 3,popular,2,"Lord of the Rings: The Two Towers, The (2002)",Adventure|Fantasy,5496,unobserved
+Case 3,popular,3,Knives Out (2019),Comedy|Crime|Drama|Mystery|Thriller,5361,unobserved
+Case 3,popular,4,Joker (2019),Crime|Drama|Thriller,5028,unobserved
+Case 3,popular,5,The Martian (2015),Adventure|Drama|Sci-Fi,4576,unobserved
+Case 3,popular,6,Django Unchained (2012),Action|Drama|Western,4550,unobserved
+Case 3,popular,7,Star Wars: Episode V - The Empire Strikes Back (1980),Action|Adventure|Sci-Fi,4441,unobserved
+Case 3,popular,8,"Wolf of Wall Street, The (2013)",Comedy|Crime|Drama,4406,unobserved
+Case 3,popular,9,Spirited Away (Sen to Chihiro no kamikakushi) (2001),Adventure|Animation|Fantasy,4351,unobserved
+Case 3,popular,10,Memento (2000),Mystery|Thriller,4230,unobserved
+Case 3,A,1,1917 (2019),Drama|War,0.684475903854,unobserved
+Case 3,A,2,Whiplash (2014),Drama,0.680916172362,unobserved
+Case 3,A,3,"Pianist, The (2002)",Drama|War,0.680552091321,unobserved
+Case 3,A,4,Full Metal Jacket (1987),Drama|War,0.679574701827,unobserved
+Case 3,A,5,"Prestige, The (2006)",Drama|Mystery|Sci-Fi|Thriller,0.679303893684,unobserved
+Case 3,A,6,"Departed, The (2006)",Crime|Drama|Thriller,0.679090947987,unobserved
+Case 3,A,7,"Big Short, The (2015)",Drama,0.677951317266,unobserved
+Case 3,A,8,Eternal Sunshine of the Spotless Mind (2004),Drama|Romance|Sci-Fi,0.677527094644,unobserved
+Case 3,A,9,Knives Out (2019),Comedy|Crime|Drama|Mystery|Thriller,0.676645912108,unobserved
+Case 3,A,10,Grave of the Fireflies (Hotaru no haka) (1988),Animation|Drama|War,0.675921156544,unobserved
+Case 3,B,1,1917 (2019),Drama|War,0.739988343488,unobserved
+Case 3,B,2,"Departed, The (2006)",Crime|Drama|Thriller,0.739409343689,unobserved
+Case 3,B,3,Full Metal Jacket (1987),Drama|War,0.737629286965,unobserved
+Case 3,B,4,The Imitation Game (2014),Drama|Thriller|War,0.737125206515,unobserved
+Case 3,B,5,Apocalypse Now (1979),Action|Drama|War,0.73594813826,unobserved
+Case 3,B,6,Nightcrawler (2014),Crime|Drama|Thriller,0.735426679799,unobserved
+Case 3,B,7,Knives Out (2019),Comedy|Crime|Drama|Mystery|Thriller,0.735297189506,unobserved
+Case 3,B,8,Django Unchained (2012),Action|Drama|Western,0.734300603413,unobserved
+Case 3,B,9,"Wolf of Wall Street, The (2013)",Comedy|Crime|Drama,0.733939229847,unobserved
+Case 3,B,10,There Will Be Blood (2007),Drama|Western,0.733812211939,unobserved
+Case 2,popular,1,"Matrix, The (1999)",Action|Sci-Fi|Thriller,7057,unobserved
+Case 2,popular,2,"Lord of the Rings: The Fellowship of the Ring, The (2001)",Adventure|Fantasy,5857,unobserved
+Case 2,popular,3,"Lord of the Rings: The Return of the King, The (2003)",Action|Adventure|Drama|Fantasy,5746,unobserved
+Case 2,popular,4,"Lord of the Rings: The Two Towers, The (2002)",Adventure|Fantasy,5496,unobserved
+Case 2,popular,5,The Martian (2015),Adventure|Drama|Sci-Fi,4576,unobserved
+Case 2,popular,6,Star Wars: Episode V - The Empire Strikes Back (1980),Action|Adventure|Sci-Fi,4441,unobserved
+Case 2,popular,7,Star Wars: Episode IV - A New Hope (1977),Action|Adventure|Sci-Fi,4397,unobserved
+Case 2,popular,8,Spirited Away (Sen to Chihiro no kamikakushi) (2001),Adventure|Animation|Fantasy,4351,unobserved
+Case 2,popular,9,Memento (2000),Mystery|Thriller,4230,unobserved
+Case 2,popular,10,Good Will Hunting (1997),Drama|Romance,4165,unobserved
+Case 2,A,1,Goodfellas (1990),Crime|Drama,0.650519818865,unobserved
+Case 2,A,2,1917 (2019),Drama|War,0.649586982881,confirmed_positive
+Case 2,A,3,"Godfather: Part II, The (1974)",Crime|Drama,0.649198874205,confirmed_positive
+Case 2,A,4,Good Will Hunting (1997),Drama|Romance,0.64911703913,unobserved
+Case 2,A,5,Full Metal Jacket (1987),Drama|War,0.646516999435,unobserved
+Case 2,A,6,Ex Machina (2015),Drama|Sci-Fi|Thriller,0.64484107172,unobserved
+Case 2,A,7,Grave of the Fireflies (Hotaru no haka) (1988),Animation|Drama|War,0.641071775293,unobserved
+Case 2,A,8,One Flew Over the Cuckoo's Nest (1975),Drama,0.639503566302,unobserved
+Case 2,A,9,Saving Private Ryan (1998),Action|Drama|War,0.638659631727,unobserved
+Case 2,A,10,The Martian (2015),Adventure|Drama|Sci-Fi,0.638368593167,unobserved
+Case 2,B,1,"Godfather: Part II, The (1974)",Crime|Drama,0.691947822855,confirmed_positive
+Case 2,B,2,Good Will Hunting (1997),Drama|Romance,0.689348152133,unobserved
+Case 2,B,3,12 Angry Men (1957),Drama,0.684385080904,unobserved
+Case 2,B,4,One Flew Over the Cuckoo's Nest (1975),Drama,0.681608577159,unobserved
+Case 2,B,5,"Best Years of Our Lives, The (1946)",Drama|War,0.674179795471,unobserved
+Case 2,B,6,Memories of Murder (Salinui chueok) (2003),Crime|Drama|Mystery|Thriller,0.671647392411,unobserved
+Case 2,B,7,Saving Private Ryan (1998),Action|Drama|War,0.670545698426,unobserved
+Case 2,B,8,"Ace in the Hole (Big Carnival, The) (1951)",Drama,0.669425471099,unobserved
+Case 2,B,9,Lawrence of Arabia (1962),Adventure|Drama|War,0.669043360143,unobserved
+Case 2,B,10,In the Mood For Love (Fa yeung nin wa) (2000),Drama|Romance,0.668845970355,unobserved

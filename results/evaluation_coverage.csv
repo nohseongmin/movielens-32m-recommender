@@ -1,0 +1,4 @@
+﻿split,cohort_users,active_users,inactive_users,future_positive_users,active_without_positive_users,positive_only_outside_catalog_users,ranking_unevaluable_users,future_ratings,future_positive_ratings,catalog_positive_ratings,positive_catalog_coverage
+train,3000,683,2317,646,37,9,2354,25218,9927,9260,0.932809509419
+valid,3000,563,2437,535,28,27,2465,23563,8481,7214,0.850607239712
+test,3000,603,2397,586,17,26,2414,26959,10070,7685,0.763157894737

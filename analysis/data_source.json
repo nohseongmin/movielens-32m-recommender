@@ -1,0 +1,17 @@
+{
+  "name": "MovieLens 32M",
+  "archive_url": "https://files.grouplens.org/datasets/movielens/ml-32m.zip",
+  "checksum_url": "https://files.grouplens.org/datasets/movielens/ml-32m.zip.md5",
+  "readme_url": "https://files.grouplens.org/datasets/movielens/ml-32m-README.html",
+  "recent_start": "2020-01-01",
+  "http_timeout_seconds": 60,
+  "chunk_bytes": 1048576,
+  "csv_chunk_rows": 1000000,
+  "expected_rows": 32000204,
+  "file_md5": {
+    "links.csv": "8f033867bcb4e6be8792b21468b4fa6e",
+    "movies.csv": "0df90835c19151f9d819d0822e190797",
+    "ratings.csv": "cf12b74f9ad4b94a011f079e26d4270a",
+    "tags.csv": "963bf4fa4de6b8901868fddd3eb54567"
+  }
+}
