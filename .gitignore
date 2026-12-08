@@ -16,3 +16,4 @@ runs/
 *.pdf
 recommendations.csv
 split_and_profiles.csv
+predictions.csv

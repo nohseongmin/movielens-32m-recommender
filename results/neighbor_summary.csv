@@ -1,0 +1,4 @@
+movie_mean_group,test_cases,mean_neighbor_positive_percent
+below_3.5,14435,60.487302137111634
+3.5_to_below_4,21817,86.30483655166243
+4_and_above,10181,95.36499673372279
