@@ -1,9 +1,0 @@
-{
-  "training_users": 110303,
-  "test_users": 47274,
-  "seed": 42,
-  "test_positives": 27705,
-  "unseen_test_movies_cases": 13,
-  "only_A_correct": 2048,
-  "only_B_correct": 2741
-}

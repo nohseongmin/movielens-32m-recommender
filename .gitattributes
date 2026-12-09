@@ -1,8 +1,0 @@
-* text=auto
-*.py text eol=lf
-*.md text eol=lf
-*.json text eol=lf
-*.ipynb text eol=lf
-*.png binary
-# The official README uses a seven-equals Markdown heading, not a conflict.
-docs/MovieLens-32M-README.txt conflict-marker-size=32

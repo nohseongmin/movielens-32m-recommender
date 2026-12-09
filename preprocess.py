@@ -1,16 +1,10 @@
-"""One held-out rated film per person, with matched logistic models A and B."""
-import argparse
+"""별점 필터링, 사용자 70:30 분할, 사용자당 정답 한 편 분리, 이웃 입력 계산."""
 import logging
-import json
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy.sparse import csr_matrix
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
 
 MIN_RATINGS = 20
 NEIGHBOR_COUNT = 10
@@ -19,18 +13,6 @@ TRAIN_FRACTION = 0.70
 SEED = 42
 HISTORY_START = "2000-01-01"
 BATCH_SIZE = 32
-LOGISTIC_C = 1.0
-SOLVER = "lbfgs"
-MAX_ITERATIONS = 1000
-CLASS_THRESHOLD = 0.5
-
-
-def save_json(value, path):
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
-
-
-def save_csv(frame, path):
-    frame.to_csv(path, index=False, encoding="utf-8-sig", float_format="%.12g")
 
 
 def load_ratings(path):
@@ -71,14 +53,15 @@ def nearest_votes(overlap, row_indices, reference_rows):
                       shape=(len(row_indices), len(reference_rows)))
 
 
-def run(ratings_file, output, workers):
+def prepare_data(ratings_file, workers):
+    """학습·테스트의 입력 행, 실제 고평가 여부, 두 그룹의 행 번호를 돌려준다."""
     if workers < 1:
         raise ValueError("workers must be positive")
-    output.mkdir(parents=True, exist_ok=False)
     users, observed = load_ratings(ratings_file)
     rng = np.random.default_rng(SEED)
     train = np.sort(rng.permutation(len(users))[:int(len(users) * TRAIN_FRACTION)])
     test = np.setdiff1d(np.arange(len(users)), train)
+    # 각 사용자의 정답 별점을 지운 뒤 공개 기록으로 입력을 계산한다.
     held = observed.indptr[:-1] + rng.integers(np.diff(observed.indptr))
     movie = observed.indices[held].copy()
     stars = observed.data[held] / 2
@@ -87,6 +70,7 @@ def run(ratings_file, output, workers):
     observed.eliminate_zeros()
     assert not observed[np.arange(len(users)), movie].sum()
 
+    # 영화 평판과 이웃의 별점은 학습 그룹에 남겨 둔 기록에서만 구한다.
     reference = observed[train]
     counts = np.bincount(reference.indices, minlength=observed.shape[1])
     sums = np.bincount(reference.indices, weights=reference.data / 2, minlength=len(counts))
@@ -118,41 +102,4 @@ def run(ratings_file, output, workers):
                 logging.info("Finished %d of %d people", batch[-1] + 1, len(users))
     assert ((totals[:, 1] <= totals[:, 0]) & (totals[:, 0] <= NEIGHBOR_COUNT)).all()
     features[["neighbor_rated", "neighbor_liked"]] = totals
-    output_rows = features.iloc[test].copy()
-    output_rows.insert(0, "userId", users[test])
-    output_rows.insert(1, "movieId", movie[test])
-    output_rows["actual_rating"] = stars[test]
-    results = []
-    coefficients = []
-    for name, columns in [("A", ["movie_mean", "movie_count"]), ("B", list(features.columns))]:
-        model = make_pipeline(StandardScaler(), LogisticRegression(C=LOGISTIC_C,
-                              solver=SOLVER, max_iter=MAX_ITERATIONS))
-        model.fit(features.iloc[train][columns], truth[train])
-        slopes = model.named_steps["logisticregression"].coef_[0]
-        coefficients.extend({"model": name, "feature": feature, "coefficient": float(slope)}
-                            for feature, slope in zip(columns, slopes, strict=True))
-        prob = model.predict_proba(features.iloc[test][columns])[:, 1]
-        correct = (prob >= CLASS_THRESHOLD) == truth[test]
-        output_rows[name + "_probability"] = prob
-        output_rows[name + "_correct"] = correct
-        results.append({"model":name, "correct":int(correct.sum()), "total":len(test),
-                        "accuracy_percent":100 * correct.mean()})
-    assert output_rows.userId.is_unique and len(output_rows) == len(test)
-    save_csv(output_rows, output / "predictions.csv")
-    save_csv(pd.DataFrame(coefficients), output / "coefficients.csv")
-    save_csv(pd.DataFrame(results), output / "metrics.csv")
-    save_json({"training_users":len(train), "test_users":len(test), "seed":SEED,
-               "test_positives":int(truth[test].sum()), "unseen_test_movies_cases":int((counts[movie[test]] == 0).sum()),
-               "only_A_correct":int((output_rows.A_correct & ~output_rows.B_correct).sum()),
-               "only_B_correct":int((~output_rows.A_correct & output_rows.B_correct).sum())}, output / "design.json")
-    logging.info("%s", results)
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ratings", type=Path, required=True)
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--workers", type=int, default=4)
-    args = parser.parse_args()
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
-    run(args.ratings, args.output, args.workers)
+    return features, truth, train, test

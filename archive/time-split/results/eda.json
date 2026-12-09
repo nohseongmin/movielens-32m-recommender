@@ -1,6 +1,0 @@
-{
-  "movie_count_mean_pearson": 0.109552879642735,
-  "rating_mean": 3.592029094696045,
-  "rating_std": 1.0456628799438477,
-  "feature_selection_preceded_eda": true
-}

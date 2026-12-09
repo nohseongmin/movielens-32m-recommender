@@ -1,7 +1,0 @@
-﻿model,feature,coefficient
-A,movie_mean,0.752060598448
-A,movie_count,-0.0172964336565
-B,movie_mean,0.502640942928
-B,movie_count,-0.171149888565
-B,neighbor_rated,-0.331029687803
-B,neighbor_liked,0.768593511068
