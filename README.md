@@ -9,7 +9,13 @@
 | A | 영화 평균 별점, 평가 건수 | 31,090 / 47,274 | 65.77% |
 | B | A의 두 값 + 해당 영화를 평가한 이웃 수, 그중 4점 이상 준 이웃 수 | 31,783 / 47,274 | **67.23%** |
 
-[전처리와 이웃 선정](preprocess.py) · [모델 A 입력](model_a.py) · [모델 B 입력](model_b.py) · [학습과 평가](train.py) · [정확도 원자료](metrics.csv)
+## 코랩에서 열기
+
+| 순서 | 노트북 | 역할 |
+|---:|---|---|
+| 1 | [전처리](%EC%A0%84%EC%B2%98%EB%A6%AC.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nohseongmin/movielens-32m-recommender/blob/main/%EC%A0%84%EC%B2%98%EB%A6%AC.ipynb) | 사용자 70:30 분할, 한 편의 정답 가리기, 이웃과 입력값 계산 |
+| 2 | [학습](%ED%95%99%EC%8A%B5.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nohseongmin/movielens-32m-recommender/blob/main/%ED%95%99%EC%8A%B5.ipynb) | 학습 그룹으로 A·B를 학습하고 표준화 기준과 가중치 저장 |
+| 3 | [테스트](%ED%85%8C%EC%8A%A4%ED%8A%B8.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/nohseongmin/movielens-32m-recommender/blob/main/%ED%85%8C%EC%8A%A4%ED%8A%B8.ipynb) | 저장된 A·B를 같은 영화로 채점하고 정확도 표와 그래프 표시 |
 
 ## 실험 방법
 
@@ -27,11 +33,8 @@
 
 ## 재현 방법
 
-Python 3.12 환경에서 MovieLens 32M의 압축을 풀고 `ratings.csv`를 코드와 같은 폴더에 둔다. 아래 명령은 새 출력 폴더 `run`을 만든다. [MovieLens 32M 공식 자료](https://grouplens.org/datasets/movielens/32m/)
+1. MovieLens 32M ZIP에서 `ratings.csv`를 꺼내 Google Drive의 `내 드라이브/movielens_run/` 폴더에 올린다. [MovieLens 32M 공식 자료](https://grouplens.org/datasets/movielens/32m/)
+2. 같은 Google 계정으로 **전처리 → 학습 → 테스트** 순서로 열어 각 노트북에서 **런타임 → 모두 실행**을 선택한다. 첫 셀에서 Drive 연결을 승인한다.
+3. 전처리는 `train.npz`와 `test.npz`를, 학습은 `model_a.pkl`과 `model_b.pkl`을 같은 Drive 폴더에 저장한다. 테스트는 저장된 모델을 불러와 정답 건수, 정확도, 두 모델의 차이를 노트북 안에 표시한다.
 
-```bash
-python -m pip install numpy==2.4.6 pandas==2.3.3 scipy==1.17.1 scikit-learn==1.9.0
-python train.py --ratings ratings.csv --output run
-```
-
-학습한 표준화 기준과 로지스틱 회귀 모델은 `run/model_a.pkl`과 `run/model_b.pkl`에 저장된다. `run/metrics.csv`에는 모델별 정답 건수, 전체 테스트 건수, 정확도(%)가 담긴다.
+로컬 Jupyter에서도 세 노트북을 같은 폴더에 두고 실행할 수 있다. 이때 원본 파일 위치는 그 폴더 아래의 `movielens_run/ratings.csv`다. 사용 라이브러리는 NumPy, pandas, SciPy, scikit-learn, Matplotlib이다.
